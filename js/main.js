@@ -117,6 +117,41 @@ document.addEventListener('DOMContentLoaded', () => {
     audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + (event.key === 'ArrowLeft' ? 5 : -5)));
   });
 
+  const screenshotsViewport = document.getElementById('screenshotsViewport');
+  if (screenshotsViewport && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let autoScrollTimer;
+    let resumeTimer;
+    let isHovering = false;
+    const pauseAutoScroll = () => {
+      window.clearInterval(autoScrollTimer);
+      window.clearTimeout(resumeTimer);
+    };
+    const startAutoScroll = () => {
+      window.clearInterval(autoScrollTimer);
+      if (isHovering || document.hidden || screenshotsViewport.matches(':focus')) return;
+      autoScrollTimer = window.setInterval(() => {
+        const maxScroll = screenshotsViewport.scrollWidth - screenshotsViewport.clientWidth;
+        const cards = screenshotsViewport.querySelectorAll('.screenshot-card');
+        const currentPosition = Math.abs(screenshotsViewport.scrollLeft);
+        const nextCard = [...cards].find((card) => card.offsetLeft > currentPosition + 12);
+        const nextPosition = nextCard ? nextCard.offsetLeft : 0;
+        if (maxScroll > 0) screenshotsViewport.scrollTo({ left: nextPosition, behavior: 'smooth' });
+      }, 3800);
+    };
+    const pauseAndResume = () => {
+      pauseAutoScroll();
+      resumeTimer = window.setTimeout(startAutoScroll, 5500);
+    };
+    screenshotsViewport.addEventListener('mouseenter', () => { isHovering = true; pauseAutoScroll(); });
+    screenshotsViewport.addEventListener('mouseleave', () => { isHovering = false; startAutoScroll(); });
+    screenshotsViewport.addEventListener('pointerdown', pauseAndResume);
+    screenshotsViewport.addEventListener('wheel', pauseAndResume, { passive: true });
+    screenshotsViewport.addEventListener('focusin', pauseAutoScroll);
+    screenshotsViewport.addEventListener('focusout', startAutoScroll);
+    document.addEventListener('visibilitychange', startAutoScroll);
+    startAutoScroll();
+  }
+
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
