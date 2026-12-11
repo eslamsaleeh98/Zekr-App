@@ -247,3 +247,19 @@ button { color: inherit; }
   .feature-grid { grid-template-columns: 1fr; }.feature-main { min-height: auto; }.feature-wide { grid-column: auto; grid-template-columns: 1fr; }.feature-card { min-height: 0; }.audio-player { padding: 28px 22px; }.principles-list > div { grid-template-columns: 42px 1fr; }.download-section { padding: 75px 0; }.download-box { padding: 45px 22px; gap: 28px; border-radius: 22px; }.download-mark { width: 105px; height: 105px; padding: 13px; border-radius: 29px; }.download-mark img { border-radius: 22px; }.footer-main { grid-template-columns: 1fr 1fr; }.footer-brand { grid-column: 1/-1; }.footer-cta { grid-column: 1/-1; }.footer-bottom { flex-direction: column; text-align: center; }.floating-card { padding: 10px 12px; }.floating-card strong { font-size: .72rem; }.floating-card small { font-size: .57rem; }
   .hero-pattern::before { width: 285px; right: -95px; top: 100px; opacity: .14; }.hero-pattern::after { width: 235px; left: -100px; bottom: -45px; opacity: .08; }.features::before,.features::after { width: 245px; opacity: .08; }.audio-section::before { width: 380px; right: -175px; top: -35px; opacity: .12; }.audio-section::after { display: none; }.download-box::before { width: 300px; right: -135px; bottom: -90px; opacity: .18; }.feature-main::before { width: 235px; opacity: .13; }
 }
+
+/* Portrait screenshots carousel */
+#screenshots .screenshots-grid { display:block; width:min(100%,480px); margin-inline:auto; position:relative; }
+#screenshots .screenshot-card { margin:0; padding:0; border:1px solid #d9e2d9; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px #082c231a; transform:none; background:#fff; }
+#screenshots .screenshot-card > img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:contain; border-radius:0; }
+#screenshots .screenshot-card figcaption { padding:18px 22px; margin:0; background:#fff; }
+#screenshots .screenshot-card[hidden] { display:none; }
+#screenshots .screenshot-card.is-current { animation:portrait-reveal .65s ease both; }
+.screenshot-controls { display:flex; justify-content:center; align-items:center; gap:12px; margin-top:23px; }
+.screenshot-dots { display:flex; gap:5px; }
+.screenshot-dot,.screenshot-pause { border:0; cursor:pointer; background:transparent; min-width:34px; height:38px; display:grid; place-items:center; padding:7px; }
+.screenshot-dot::after { content:''; width:20px; height:4px; background:#c8d5cc; border-radius:5px; transition:width .25s,background .25s; }
+.screenshot-dot[aria-pressed="true"]::after { width:34px; background:var(--green-800); }
+.screenshot-pause { border:1px solid #d9e2d9; border-radius:50%; color:var(--green-800); }
+@keyframes portrait-reveal { from { opacity:.25; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce) { #screenshots .screenshot-card.is-current { animation:none; }.screenshot-dot::after { transition:none; } }
