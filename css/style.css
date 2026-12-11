@@ -248,10 +248,10 @@ button { color: inherit; }
   .hero-pattern::before { width: 285px; right: -95px; top: 100px; opacity: .14; }.hero-pattern::after { width: 235px; left: -100px; bottom: -45px; opacity: .08; }.features::before,.features::after { width: 245px; opacity: .08; }.audio-section::before { width: 380px; right: -175px; top: -35px; opacity: .12; }.audio-section::after { display: none; }.download-box::before { width: 300px; right: -135px; bottom: -90px; opacity: .18; }.feature-main::before { width: 235px; opacity: .13; }
 }
 
-/* Portrait screenshots carousel */
-#screenshots .screenshots-grid { display:block; width:min(100%,480px); margin-inline:auto; position:relative; }
+/* Responsive landscape screenshots carousel */
+#screenshots .screenshots-grid { display:block; width:min(100%,1040px); margin-inline:auto; position:relative; }
 #screenshots .screenshot-card { margin:0; padding:0; border:1px solid #d9e2d9; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px #082c231a; transform:none; background:#fff; }
-#screenshots .screenshot-card > img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:contain; border-radius:0; }
+#screenshots .screenshot-card > img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; border-radius:0; background:linear-gradient(135deg,#edf3ed,#f8f5ec); }
 #screenshots .screenshot-card figcaption { padding:18px 22px; margin:0; background:#fff; }
 #screenshots .screenshot-card[hidden] { display:none; }
 #screenshots .screenshot-card.is-current { animation:portrait-reveal .65s ease both; }
@@ -263,3 +263,24 @@ button { color: inherit; }
 .screenshot-pause { border:1px solid #d9e2d9; border-radius:50%; color:var(--green-800); }
 @keyframes portrait-reveal { from { opacity:.25; transform:translateY(10px); } to { opacity:1; transform:none; } }
 @media(prefers-reduced-motion:reduce) { #screenshots .screenshot-card.is-current { animation:none; }.screenshot-dot::after { transition:none; } }
+
+/* Full-width editorial tour, matching the dark recitation section. */
+#screenshots { background:radial-gradient(ellipse at 5% 95%,#c59b5418,transparent 35%),var(--green-950); padding:110px 0; }
+#screenshots::before { left:auto;right:-150px;top:-80px;width:600px;opacity:.045; }
+#screenshots > .container { display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(45px,8vw,135px); }
+#screenshots .section-heading { text-align:right;margin:0;max-width:570px; }
+#screenshots .section-kicker { color:var(--gold-light); }
+#screenshots .section-heading h2 { color:#fff;font-size:clamp(2.4rem,4vw,3.7rem);line-height:1.4;margin:22px 0; }
+#screenshots .section-heading p { color:#a3b8af;max-width:510px;line-height:2;font-size:1.05rem; }
+#screenshots .screenshots-stage { min-width:0;width:100%;max-width:440px;justify-self:center;position:relative; }
+#screenshots .screenshots-grid { width:100%; }
+#screenshots .screenshot-card { padding:18px;border:1px solid #ffffff26;background:#ffffff0a;border-radius:26px;box-shadow:0 25px 65px #001b1726; }
+#screenshots .screenshot-card > img { aspect-ratio:4/5;max-height:440px;object-fit:contain;background:transparent;border-radius:14px; }
+#screenshots .screenshot-card figcaption { padding:18px 4px 2px;background:transparent; }
+#screenshots .screenshot-card figcaption strong { color:#fff; }
+#screenshots .screenshot-card figcaption small { color:#a3b8af; }
+#screenshots .screenshot-card figcaption > span { background:#ffffff12;color:var(--gold-light); }
+#screenshots .screenshot-dot::after { background:#ffffff35; }
+#screenshots .screenshot-dot[aria-pressed="true"]::after { background:var(--gold-light); }
+#screenshots .screenshot-pause { border-color:#ffffff30;color:#fff; }
+@media(max-width:800px) { #screenshots {padding:75px 0;}#screenshots > .container {grid-template-columns:1fr;gap:35px;}#screenshots .section-heading {text-align:center;margin:auto;}#screenshots .section-heading p {margin-inline:auto;}#screenshots .screenshots-stage {max-width:380px;} }
